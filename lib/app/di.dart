@@ -9,11 +9,18 @@ import '../core/network/cached_api.dart';
 import '../core/network/connectivity_service.dart';
 import '../core/network/dio_client.dart';
 import '../core/network/interceptors/auth_interceptor.dart';
+import '../core/network/interceptors/fan_auth_interceptor.dart';
 import '../core/network/network_status.dart';
 import '../core/polling/version_poller.dart';
 import '../core/storage/json_cache.dart';
 import '../core/storage/secure_token_storage.dart';
 import '../core/utils/device_name.dart';
+import '../features/account/data/datasources/account_local_data_source.dart';
+import '../features/account/data/datasources/account_remote_data_source.dart';
+import '../features/account/data/repositories/account_repository_impl.dart';
+import '../features/account/domain/repositories/account_repository.dart';
+import '../features/account/domain/usecases/account_usecases.dart';
+import '../features/account/presentation/bloc/account_bloc.dart';
 import '../features/admin_matches/data/datasources/admin_matches_remote_data_source.dart';
 import '../features/admin_matches/data/repositories/admin_matches_repository_impl.dart';
 import '../features/admin_matches/domain/repositories/admin_matches_repository.dart';
@@ -61,7 +68,6 @@ import '../features/awards/data/repositories/awards_repository_impl.dart';
 import '../features/awards/domain/repositories/awards_repository.dart';
 import '../features/awards/domain/usecases/get_awards.dart';
 import '../features/awards/presentation/bloc/awards_cubit.dart';
-import '../features/compare/presentation/bloc/compare_cubit.dart';
 import '../features/fixtures/data/datasources/fixtures_remote_data_source.dart';
 import '../features/fixtures/data/repositories/fixtures_repository_impl.dart';
 import '../features/fixtures/domain/repositories/fixtures_repository.dart';
@@ -103,20 +109,33 @@ import '../features/matches/domain/usecases/get_match_detail.dart';
 import '../features/matches/domain/usecases/get_matches.dart';
 import '../features/matches/presentation/bloc/match_detail_cubit.dart';
 import '../features/matches/presentation/bloc/matches_bloc.dart';
+import '../features/my_games/data/repositories/my_games_repository_impl.dart';
+import '../features/my_games/domain/repositories/my_games_repository.dart';
+import '../features/my_games/domain/usecases/my_games_usecases.dart';
+import '../features/my_games/presentation/bloc/my_games_cubit.dart';
 import '../features/news/data/datasources/news_remote_data_source.dart';
 import '../features/news/data/repositories/news_repository_impl.dart';
+import '../features/news/data/repositories/saved_posts_repository_impl.dart';
 import '../features/news/domain/repositories/news_repository.dart';
+import '../features/news/domain/repositories/saved_posts_repository.dart';
 import '../features/news/domain/usecases/get_post.dart';
 import '../features/news/domain/usecases/get_post_categories.dart';
 import '../features/news/domain/usecases/get_posts.dart';
+import '../features/news/domain/usecases/saved_posts_usecases.dart';
 import '../features/news/presentation/bloc/news_bloc.dart';
 import '../features/news/presentation/bloc/post_detail_cubit.dart';
+import '../features/news/presentation/bloc/saved_posts_cubit.dart';
 import '../features/players/data/datasources/players_remote_data_source.dart';
 import '../features/players/data/repositories/players_repository_impl.dart';
 import '../features/players/domain/repositories/players_repository.dart';
 import '../features/players/domain/usecases/get_player_profile.dart';
 import '../features/players/domain/usecases/get_players.dart';
 import '../features/players/presentation/bloc/player_profile_cubit.dart';
+import '../features/players/presentation/bloc/players_list_cubit.dart';
+import '../features/predictions/data/repositories/predictions_repository_impl.dart';
+import '../features/predictions/domain/repositories/predictions_repository.dart';
+import '../features/predictions/domain/usecases/prediction_usecases.dart';
+import '../features/predictions/presentation/bloc/predictions_cubits.dart';
 import '../features/rules/data/datasources/rules_remote_data_source.dart';
 import '../features/rules/data/repositories/rules_repository_impl.dart';
 import '../features/rules/domain/repositories/rules_repository.dart';
@@ -132,11 +151,15 @@ import '../features/team/data/repositories/team_repository_impl.dart';
 import '../features/team/domain/repositories/team_repository.dart';
 import '../features/team/domain/usecases/get_team.dart';
 import '../features/team/presentation/bloc/team_cubit.dart';
+import '../features/tools/presentation/bloc/match_timer_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
 /// Instance name of the [MatchesBloc] backed by `GET /admin/matches`.
 const String adminMatchesBloc = 'adminMatches';
+
+/// Instance name of the fan account [TokenStorage] (separate from the admin one).
+const String fanTokens = 'fanTokens';
 
 /// Registers every dependency. Call once from `main()`.
 Future<void> configureDependencies({ApiConfig? config}) async {
@@ -155,10 +178,18 @@ void _core(SharedPreferences prefs, ApiConfig config) {
     ..registerSingleton<TokenStorage>(SecureTokenStorage())
     ..registerSingleton<NetworkStatusCubit>(NetworkStatusCubit())
     ..registerSingleton<AuthInterceptor>(AuthInterceptor(sl()))
+    ..registerSingleton<TokenStorage>(
+      SecureTokenStorage(null, SecureTokenStorage.fanKey),
+      instanceName: fanTokens,
+    )
+    ..registerSingleton<FanAuthInterceptor>(
+      FanAuthInterceptor(sl(instanceName: fanTokens)),
+    )
     ..registerSingleton<Dio>(
       DioClient.create(
         config: config,
         auth: sl(),
+        fanAuth: sl(),
         networkStatus: sl(),
         logger: sl(),
       ),
@@ -229,6 +260,33 @@ void _repositories(SharedPreferences prefs) {
     )
     ..registerLazySingleton<FixturesRepository>(
       () => FixturesRepositoryImpl(FixturesRemoteDataSource(sl())),
+    )
+    ..registerLazySingleton<AccountRepository>(
+      () => AccountRepositoryImpl(
+        remote: AccountRemoteDataSource(sl()),
+        local: AccountLocalDataSource(sl(instanceName: fanTokens), prefs),
+        deviceName: DeviceName.resolve,
+        sessionExpired: sl<FanAuthInterceptor>().sessionExpired,
+      ),
+    )
+    ..registerLazySingleton<PredictionsRepository>(
+      () => PredictionsRepositoryImpl(
+        sl(),
+        sl(),
+        hasSession: sl<AccountRepository>().hasSession,
+      ),
+    )
+    ..registerLazySingleton<MyGamesRepository>(
+      () => MyGamesRepositoryImpl(
+        sl(),
+        hasSession: sl<AccountRepository>().hasSession,
+      ),
+    )
+    ..registerLazySingleton<SavedPostsRepository>(
+      () => SavedPostsRepositoryImpl(
+        sl(),
+        hasSession: sl<AccountRepository>().hasSession,
+      ),
     );
 }
 
@@ -279,7 +337,22 @@ void _useCases() {
     ..registerLazySingleton(() => GetPosts(sl()))
     ..registerLazySingleton(() => GetPostCategories(sl()))
     ..registerLazySingleton(() => GetPost(sl()))
-    ..registerLazySingleton(() => GetFixtures(sl()));
+    ..registerLazySingleton(() => GetFixtures(sl()))
+    ..registerLazySingleton(() => RegisterFan(sl()))
+    ..registerLazySingleton(() => LoginFan(sl()))
+    ..registerLazySingleton(() => RestoreFanSession(sl()))
+    ..registerLazySingleton(() => UpdateFanProfile(sl()))
+    ..registerLazySingleton(() => ChangeFanPassword(sl()))
+    ..registerLazySingleton(() => LogoutFan(sl()))
+    ..registerLazySingleton(() => DeleteFanAccount(sl()))
+    ..registerLazySingleton(() => GetMyPredictions(sl()))
+    ..registerLazySingleton(() => SavePrediction(sl()))
+    ..registerLazySingleton(() => GetPredictionsLeaderboard(sl()))
+    ..registerLazySingleton(() => GetMyGames(sl()))
+    ..registerLazySingleton(() => SaveMyGame(sl()))
+    ..registerLazySingleton(() => DeleteMyGame(sl()))
+    ..registerLazySingleton(() => GetSavedPosts(sl()))
+    ..registerLazySingleton(() => SetPostSaved(sl()));
 }
 
 /// After an admin write: refresh every viewer screen now.
@@ -337,8 +410,30 @@ void _presentation() {
       () => FixturesCubit(sl(), refreshTrigger: poller.dataChanges),
     )
     ..registerFactory(
-      () => CompareCubit(sl(), refreshTrigger: poller.dataChanges),
+      () => PlayersListCubit(sl(), refreshTrigger: poller.dataChanges),
     )
+    ..registerLazySingleton(
+      () => AccountBloc(
+        register: sl(),
+        login: sl(),
+        restore: sl(),
+        updateProfile: sl(),
+        changePassword: sl(),
+        logout: sl(),
+        deleteAccount: sl(),
+        sessionExpired: sl<AccountRepository>().sessionExpired,
+      ),
+    )
+    ..registerFactory(
+      () => MyPredictionsCubit(sl(), sl(), refreshTrigger: poller.dataChanges),
+    )
+    ..registerFactory(
+      () =>
+          PredictionsLeaderboardCubit(sl(), refreshTrigger: poller.dataChanges),
+    )
+    ..registerFactory(() => MyGamesCubit(sl(), sl(), sl()))
+    ..registerFactory(() => SavedPostsCubit(sl(), sl()))
+    ..registerFactory(MatchTimerCubit.new)
     ..registerFactory(
       () => LiveViewerCubit(
         sl(),

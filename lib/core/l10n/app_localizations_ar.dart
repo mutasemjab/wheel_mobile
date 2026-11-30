@@ -921,4 +921,257 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statGoalsPerMatch => 'أهداف بالمباراة';
+
+  @override
+  String get myAccount => 'حسابي';
+
+  @override
+  String get signInOrRegister => 'سجّل دخول أو اعمل حساب';
+
+  @override
+  String get createAccount => 'حساب جديد';
+
+  @override
+  String get displayName => 'الاسم';
+
+  @override
+  String get passwordHint => '8 أحرف على الأقل';
+
+  @override
+  String get confirmPassword => 'أكّد كلمة السر';
+
+  @override
+  String get passwordsDontMatch => 'كلمتين السر مش متطابقات';
+
+  @override
+  String get currentPassword => 'كلمة السر الحالية';
+
+  @override
+  String get newPassword => 'كلمة السر الجديدة';
+
+  @override
+  String get registerAgreement => 'بإنشاء حساب بتوافق على سياسة الخصوصية';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get accountBenefitsTitle => 'شو بتستفيد من الحساب؟';
+
+  @override
+  String get accountBenefitPredict =>
+      'توقّع نتائج المباريات واجمع نقاط بترتيب المتوقعين';
+
+  @override
+  String get accountBenefitGames =>
+      'سجّل مبارياتك وشوف إحصائياتك: أهداف، صناعة، نسبة فوز';
+
+  @override
+  String get accountBenefitSave => 'احفظ المقالات عشان ترجعلها بعدين';
+
+  @override
+  String get accountBenefitFavorite => 'تابع لاعبك المفضّل';
+
+  @override
+  String get editProfile => 'تعديل الملف';
+
+  @override
+  String get favoritePlayer => 'اللاعب المفضّل';
+
+  @override
+  String get noFavorite => 'بدون';
+
+  @override
+  String get changePassword => 'تغيير كلمة السر';
+
+  @override
+  String get passwordChanged => 'تم تغيير كلمة السر';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountWarning =>
+      'رح ينحذف حسابك نهائياً مع كل بياناتك: التوقعات، مبارياتك، والمقالات المحفوظة. ما في تراجع. اكتب كلمة السر للتأكيد.';
+
+  @override
+  String get deleteForever => 'احذف نهائياً';
+
+  @override
+  String get accountDeleted => 'تم حذف حسابك وكل بياناتك';
+
+  @override
+  String get signedOut => 'تم تسجيل الخروج';
+
+  @override
+  String get you => 'إنت';
+
+  @override
+  String get predictionsTitle => 'توقّع وكسب';
+
+  @override
+  String get myPredictions => 'توقعاتي';
+
+  @override
+  String get leaderboardTab => 'الترتيب';
+
+  @override
+  String get predictScore => 'توقّع النتيجة';
+
+  @override
+  String yourPrediction(String score) {
+    return 'توقعك $score';
+  }
+
+  @override
+  String pointsEarned(int points) {
+    return '$points نقطة';
+  }
+
+  @override
+  String get predictionSaved => 'تم حفظ توقعك';
+
+  @override
+  String get predictionRules =>
+      'النتيجة الدقيقة = 3 نقاط · الفائز أو التعادل صح = نقطة · التوقع بيسكّر لما تبلش المباراة';
+
+  @override
+  String get totalPoints => 'مجموع نقاطك';
+
+  @override
+  String get noPredictionsYet => 'لسا ما توقعت ولا مباراة';
+
+  @override
+  String finalScore(String score) {
+    return 'النتيجة النهائية: $score';
+  }
+
+  @override
+  String get predictUpcoming => 'توقّع المباريات القادمة';
+
+  @override
+  String exactHits(int count) {
+    return '$count نتيجة دقيقة';
+  }
+
+  @override
+  String get myGamesTitle => 'مبارياتي';
+
+  @override
+  String get addGame => 'أضف مباراة';
+
+  @override
+  String get editGame => 'تعديل المباراة';
+
+  @override
+  String get deleteGame => 'حذف المباراة';
+
+  @override
+  String get noGamesYet => 'سجّل أول مباراة لعبتها وتابع أرقامك';
+
+  @override
+  String get friendlyGame => 'مباراة ودية';
+
+  @override
+  String get opponentOptional => 'الخصم (اختياري)';
+
+  @override
+  String get myTeam => 'فريقي';
+
+  @override
+  String get savedPostsTitle => 'المحفوظة';
+
+  @override
+  String get savePost => 'احفظ';
+
+  @override
+  String get unsavePost => 'شيل من المحفوظة';
+
+  @override
+  String get postSaved => 'انحفظ المقال';
+
+  @override
+  String get postUnsaved => 'انشال من المحفوظة';
+
+  @override
+  String get noSavedPosts => 'ما حفظت أي مقال لهلأ';
+
+  @override
+  String get toolsTitle => 'أدوات الملعب';
+
+  @override
+  String get teamPickerTitle => 'تقسيم الفرق';
+
+  @override
+  String get teamPickerSubtitle => 'قسّم اللاعبين لفرق متوازنة بثواني';
+
+  @override
+  String get matchTimerTitle => 'ساعة المباراة';
+
+  @override
+  String get matchTimerSubtitle => 'مؤقت ولوحة نتيجة لأي مباراة';
+
+  @override
+  String get coinTossTitle => 'القرعة';
+
+  @override
+  String get coinTossSubtitle => 'مين بيبلش؟ ارمي العملة';
+
+  @override
+  String get coinHeads => 'وجه';
+
+  @override
+  String get coinTails => 'كتابة';
+
+  @override
+  String get tossAgain => 'ارمي مرة ثانية';
+
+  @override
+  String teamN(String name) {
+    return 'فريق $name';
+  }
+
+  @override
+  String get playerNameField => 'اسم اللاعب';
+
+  @override
+  String get levelHint =>
+      'اضغط على اللاعب لتغيير مستواه (★ إلى ★★★)، وعلى × لحذفه';
+
+  @override
+  String get teamCount => 'عدد الفرق';
+
+  @override
+  String get splitTeams => 'قسّم الفرق';
+
+  @override
+  String get reshuffle => 'قسّم من جديد';
+
+  @override
+  String addMorePlayers(int count) {
+    return 'أضف $count لاعبين على الأقل';
+  }
+
+  @override
+  String get teamLevel => 'القوة';
+
+  @override
+  String get goalPlus => '+ هدف';
+
+  @override
+  String get reset => 'إعادة';
+
+  @override
+  String get resetTimerConfirm => 'تصفير الساعة والنتيجة؟';
+
+  @override
+  String get halfTimeReached => 'خلص الشوط';
+
+  @override
+  String get halfLength => 'مدة الشوط';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes د';
+  }
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/account/presentation/pages/account_page.dart';
 import '../features/admin_matches/presentation/bloc/admin_match_actions_cubit.dart';
 import '../features/admin_matches/presentation/bloc/match_editor_cubit.dart';
 import '../features/admin_matches/presentation/pages/admin_match_detail_page.dart';
@@ -20,7 +21,6 @@ import '../features/auth/domain/entities/admin_user.dart';
 import '../features/auth/presentation/bloc/auth_bloc.dart';
 import '../features/auth/presentation/pages/admin_home_page.dart';
 import '../features/auth/presentation/pages/login_page.dart';
-import '../features/compare/presentation/bloc/compare_cubit.dart';
 import '../features/compare/presentation/pages/compare_page.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import '../features/leaderboards/presentation/pages/stats_page.dart';
@@ -33,16 +33,26 @@ import '../features/matches/presentation/bloc/matches_bloc.dart';
 import '../features/matches/presentation/pages/match_detail_page.dart';
 import '../features/matches/presentation/pages/matches_page.dart';
 import '../features/more/presentation/pages/more_page.dart';
+import '../features/my_games/presentation/bloc/my_games_cubit.dart';
+import '../features/my_games/presentation/pages/my_games_page.dart';
 import '../features/news/presentation/bloc/post_detail_cubit.dart';
 import '../features/news/presentation/pages/news_page.dart';
 import '../features/news/presentation/pages/post_detail_page.dart';
+import '../features/news/presentation/pages/saved_posts_page.dart';
 import '../features/players/presentation/bloc/player_profile_cubit.dart';
+import '../features/players/presentation/bloc/players_list_cubit.dart';
 import '../features/players/presentation/pages/player_profile_page.dart';
+import '../features/predictions/presentation/bloc/predictions_cubits.dart';
+import '../features/predictions/presentation/pages/predictions_page.dart';
 import '../features/rules/presentation/bloc/rules_cubit.dart';
 import '../features/rules/presentation/pages/rules_page.dart';
 import '../features/standings/presentation/pages/standings_page.dart';
 import '../features/team/presentation/bloc/team_cubit.dart';
 import '../features/team/presentation/pages/team_page.dart';
+import '../features/tools/presentation/bloc/match_timer_cubit.dart';
+import '../features/tools/presentation/pages/match_timer_page.dart';
+import '../features/tools/presentation/pages/team_picker_page.dart';
+import '../features/tools/presentation/pages/tools_page.dart';
 import 'di.dart';
 import 'routes.dart';
 import 'shell.dart';
@@ -185,7 +195,40 @@ GoRouter buildRouter(AuthBloc auth) {
       GoRoute(
         path: AppRoutes.compare,
         builder: (_, _) =>
-            provide(() => sl<CompareCubit>()..load(), const ComparePage()),
+            provide(() => sl<PlayersListCubit>()..load(), const ComparePage()),
+      ),
+      GoRoute(
+        path: AppRoutes.account,
+        builder: (_, _) =>
+            provide(() => sl<PlayersListCubit>()..load(), const AccountPage()),
+      ),
+      GoRoute(
+        path: AppRoutes.predictions,
+        builder: (_, _) => provide(
+          () => sl<PredictionsLeaderboardCubit>()..load(),
+          const PredictionsPage(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.myGames,
+        builder: (_, _) =>
+            provide(() => sl<MyGamesCubit>()..load(), const MyGamesPage()),
+      ),
+      GoRoute(
+        path: AppRoutes.savedPosts,
+        builder: (_, _) => const SavedPostsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.tools,
+        builder: (_, _) => const ToolsPage(),
+        routes: [
+          GoRoute(path: 'teams', builder: (_, _) => const TeamPickerPage()),
+          GoRoute(
+            path: 'timer',
+            builder: (_, _) =>
+                provide(() => sl<MatchTimerCubit>(), const MatchTimerPage()),
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.team,

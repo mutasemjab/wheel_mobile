@@ -8,11 +8,16 @@ abstract interface class TokenStorage {
 }
 
 class SecureTokenStorage implements TokenStorage {
-  SecureTokenStorage([FlutterSecureStorage? storage])
+  SecureTokenStorage([FlutterSecureStorage? storage, this._key = adminKey])
     : _storage = storage ?? const FlutterSecureStorage();
 
-  static const String _key = 'auth_token';
+  /// Admin (match desk) session.
+  static const String adminKey = 'auth_token';
 
+  /// Public fan account session.
+  static const String fanKey = 'fan_token';
+
+  final String _key;
   final FlutterSecureStorage _storage;
   String? _memory;
   bool _loaded = false;

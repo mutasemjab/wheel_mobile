@@ -9,6 +9,13 @@ abstract final class AppRoutes {
 
   static String post(String slug) => '$news/${Uri.encodeComponent(slug)}';
   static const String compare = '/compare';
+  static const String account = '/account';
+  static const String predictions = '/predictions';
+  static const String myGames = '/my-games';
+  static const String savedPosts = '/saved';
+  static const String tools = '/tools';
+  static const String teamPicker = '/tools/teams';
+  static const String matchTimer = '/tools/timer';
   static String player(String slug) => '/players/${Uri.encodeComponent(slug)}';
   static String match(String code) => '$matches/${Uri.encodeComponent(code)}';
   static const String live = '/live';

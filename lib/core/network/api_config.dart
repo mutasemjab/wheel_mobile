@@ -13,16 +13,22 @@ class ApiConfig {
 
   final String baseUrl;
 
-  /// `<origin>/wheel/storage` derived from `<origin>/wheel/api/v1`.
-  String get storageBase {
+  /// Site root (`<origin>/wheel`) derived from `<origin>/wheel/api/v1`.
+  String get siteRoot {
     final trimmed = baseUrl.endsWith('/')
         ? baseUrl.substring(0, baseUrl.length - 1)
         : baseUrl;
-    final root = trimmed.endsWith(_apiSuffix)
+    return trimmed.endsWith(_apiSuffix)
         ? trimmed.substring(0, trimmed.length - _apiSuffix.length)
         : trimmed;
-    return '$root$_storageSuffix';
   }
+
+  /// `<origin>/wheel/storage`.
+  String get storageBase => '$siteRoot$_storageSuffix';
+
+  /// Public web pages served by the backend.
+  Uri get privacyPolicyUri => Uri.parse('$siteRoot/privacy');
+  Uri get accountDeletionUri => Uri.parse('$siteRoot/account-deletion');
 
   /// Full URL for a storage-relative path (admin `photo_path`); absolute URLs pass through.
   String? storageUrl(String? path) {

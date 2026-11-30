@@ -26,6 +26,9 @@ final class Fixture extends Equatable {
     this.mapUrl,
     this.notes,
     this.isUpcoming = false,
+    this.acceptsPredictions = false,
+    this.resultUs,
+    this.resultThem,
   });
 
   final int id;
@@ -44,6 +47,15 @@ final class Fixture extends Equatable {
   final String? mapUrl;
   final String? notes;
   final bool isUpcoming;
+
+  /// Fans can still predict the score (scheduled and before kickoff).
+  final bool acceptsPredictions;
+
+  /// Final score once the admin enters it.
+  final int? resultUs;
+  final int? resultThem;
+
+  bool get hasResult => resultUs != null && resultThem != null;
 
   /// Where "open in maps" goes: the admin's link, else a search for [location].
   Uri? get mapsUri {
@@ -69,6 +81,9 @@ final class Fixture extends Equatable {
     mapUrl,
     notes,
     isUpcoming,
+    acceptsPredictions,
+    resultUs,
+    resultThem,
   ];
 }
 

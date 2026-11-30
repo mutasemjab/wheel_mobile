@@ -1,0 +1,16 @@
+{
+    "data": [
+        {
+            "rank": 1,
+            "fan_id": 1,
+            "name": "مشجع",
+            "points": 3,
+            "exact": 1,
+            "scored": 1
+        }
+    ],
+    "meta": {
+        "exact_points": 3,
+        "outcome_points": 1
+    }
+}

@@ -7,13 +7,18 @@ import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wheel_mobile/core/error/failures.dart';
 import 'package:wheel_mobile/core/network/api_config.dart';
+import 'package:wheel_mobile/core/network/api_endpoints.dart';
 import 'package:wheel_mobile/core/network/cached_api.dart';
 import 'package:wheel_mobile/core/network/dio_client.dart';
 import 'package:wheel_mobile/core/network/interceptors/auth_interceptor.dart';
+import 'package:wheel_mobile/core/network/interceptors/fan_auth_interceptor.dart';
 import 'package:wheel_mobile/core/network/network_status.dart';
 import 'package:wheel_mobile/core/result/result.dart';
 import 'package:wheel_mobile/core/storage/json_cache.dart';
 import 'package:wheel_mobile/core/storage/secure_token_storage.dart';
+import 'package:wheel_mobile/features/account/data/datasources/account_local_data_source.dart';
+import 'package:wheel_mobile/features/account/data/datasources/account_remote_data_source.dart';
+import 'package:wheel_mobile/features/account/data/repositories/account_repository_impl.dart';
 import 'package:wheel_mobile/features/admin_settings/data/datasources/settings_remote_data_source.dart';
 import 'package:wheel_mobile/features/admin_settings/data/repositories/settings_repository_impl.dart';
 import 'package:wheel_mobile/features/auth/data/datasources/auth_local_data_source.dart';
@@ -25,6 +30,7 @@ import 'package:wheel_mobile/features/live_desk/data/datasources/live_desk_local
 import 'package:wheel_mobile/features/live_desk/data/datasources/live_desk_remote_data_source.dart';
 import 'package:wheel_mobile/features/live_desk/data/repositories/live_desk_repository_impl.dart';
 import 'package:wheel_mobile/features/live_desk/domain/entities/live_match_state.dart';
+import 'package:wheel_mobile/features/predictions/data/repositories/predictions_repository_impl.dart';
 
 import '../helpers/fixtures.dart';
 
@@ -90,6 +96,8 @@ void main() {
   late _FakeAdapter adapter;
   late _MemoryTokens tokens;
   late AuthInterceptor auth;
+  late _MemoryTokens fanTokens;
+  late FanAuthInterceptor fanAuth;
   late Dio dio;
   late SharedPreferences prefs;
 
@@ -98,10 +106,13 @@ void main() {
     prefs = await SharedPreferences.getInstance();
     tokens = _MemoryTokens()..token = '1|abc';
     auth = AuthInterceptor(tokens);
+    fanTokens = _MemoryTokens();
+    fanAuth = FanAuthInterceptor(fanTokens);
     adapter = _FakeAdapter((_) => _ok(null));
     dio = DioClient.create(
       config: config,
       auth: auth,
+      fanAuth: fanAuth,
       networkStatus: NetworkStatusCubit(),
       logger: Logger(level: Level.off),
     )..httpClientAdapter = adapter;
@@ -305,5 +316,83 @@ void main() {
       adapter.requests.single.headers.containsKey('Authorization'),
       isFalse,
     );
+  });
+
+  group('fan accounts', () {
+    AccountRepositoryImpl account() => AccountRepositoryImpl(
+      remote: AccountRemoteDataSource(dio),
+      local: AccountLocalDataSource(fanTokens, prefs),
+      deviceName: () async => 'test',
+      sessionExpired: fanAuth.sessionExpired,
+    );
+
+    test('register stores the fan token apart from the admin token', () async {
+      adapter.handler = (_) =>
+          (status: 201, body: fixtureBody('account_auth'), headers: const {});
+
+      final result = await account().register(
+        name: 'مشجع',
+        email: 'fan@example.com',
+        password: 'secret-123',
+        passwordConfirmation: 'secret-123',
+      );
+
+      expect(result.valueOrNull?.email, 'fan@example.com');
+      expect(fanTokens.token, startsWith('1|'));
+      expect(tokens.token, '1|abc', reason: 'admin session untouched');
+    });
+
+    test(
+      'fan token goes to /account only; admin token to /admin only',
+      () async {
+        fanTokens.token = '9|fan';
+        await dio.get<Object?>(ApiEndpoints.accountMe);
+        await dio.get<Object?>(ApiEndpoints.adminLive);
+        await dio.get<Object?>(ApiEndpoints.home);
+
+        final auths = [
+          for (final r in adapter.requests) r.headers['Authorization'],
+        ];
+        expect(auths, ['Bearer 9|fan', 'Bearer 1|abc', null]);
+      },
+    );
+
+    test('a 401 on /account clears only the fan session', () async {
+      fanTokens.token = '9|fan';
+      adapter.handler = (_) => _status(401, {'message': 'x'});
+
+      final result = await account().restore();
+
+      expect(result.valueOrNull, isNull);
+      expect(fanTokens.token, isNull);
+      expect(tokens.token, '1|abc');
+    });
+
+    test('guests get empty personal lists without any request', () async {
+      final predictions = PredictionsRepositoryImpl(
+        dio,
+        CachedApi(dio, JsonCache(prefs)),
+        hasSession: account().hasSession,
+      );
+
+      final mine = await predictions.getMine();
+
+      expect(mine.valueOrNull?.items, isEmpty);
+      expect(adapter.requests, isEmpty);
+    });
+
+    test('delete account sends the password and clears the session', () async {
+      fanTokens.token = '9|fan';
+      adapter.handler = (_) => _ok({'message': 'deleted'});
+
+      final result = await account().deleteAccount('secret-123');
+
+      expect(result.isSuccess, isTrue);
+      final req = adapter.requests.single;
+      expect(req.method, 'DELETE');
+      expect(req.path, ApiEndpoints.account);
+      expect((req.data as Map)['password'], 'secret-123');
+      expect(fanTokens.token, isNull);
+    });
   });
 }

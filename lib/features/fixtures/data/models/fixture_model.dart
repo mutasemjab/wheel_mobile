@@ -19,6 +19,9 @@ abstract final class FixtureModel {
       mapUrl: asNonEmptyStringOrNull(m['map_url']),
       notes: asNonEmptyStringOrNull(m['notes']),
       isUpcoming: asBool(m['is_upcoming']),
+      acceptsPredictions: asBool(m['accepts_predictions']),
+      resultUs: asIntOrNull(asMapOrNull(m['result'])?['us']),
+      resultThem: asIntOrNull(asMapOrNull(m['result'])?['them']),
     );
   }
 

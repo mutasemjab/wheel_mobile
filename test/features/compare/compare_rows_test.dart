@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wheel_mobile/features/compare/presentation/bloc/compare_cubit.dart';
+import 'package:wheel_mobile/features/compare/domain/compare_rows.dart';
 import 'package:wheel_mobile/features/players/domain/entities/player.dart';
 
 Player _player(String slug, PlayerStats stats, double rating) => Player(

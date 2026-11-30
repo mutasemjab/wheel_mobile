@@ -4,8 +4,8 @@
             {
                 "id": 1,
                 "opponent": "زيزيا",
-                "kickoff_at": "2026-11-20T17:00:00.000000Z",
-                "date": "2026-11-20",
+                "kickoff_at": "2026-12-06T17:00:00.000000Z",
+                "date": "2026-12-06",
                 "time": "20:00",
                 "status": "scheduled",
                 "status_label": "في موعدها",
@@ -13,13 +13,15 @@
                 "location": null,
                 "map_url": null,
                 "notes": null,
-                "is_upcoming": true
+                "is_upcoming": true,
+                "accepts_predictions": true,
+                "result": null
             },
             {
                 "id": 2,
                 "opponent": "رجائي",
-                "kickoff_at": "2026-11-27T18:00:00.000000Z",
-                "date": "2026-11-27",
+                "kickoff_at": "2026-12-13T18:00:00.000000Z",
+                "date": "2026-12-13",
                 "time": "21:00",
                 "status": "scheduled",
                 "status_label": "في موعدها",
@@ -27,23 +29,30 @@
                 "location": null,
                 "map_url": null,
                 "notes": null,
-                "is_upcoming": true
+                "is_upcoming": true,
+                "accepts_predictions": true,
+                "result": null
             }
         ],
         "recent": [
             {
                 "id": 3,
                 "opponent": "قديم",
-                "kickoff_at": "2026-11-11T17:00:00.000000Z",
-                "date": "2026-11-11",
-                "time": "20:00",
+                "kickoff_at": "2026-11-29T19:13:22.000000Z",
+                "date": "2026-11-29",
+                "time": "22:13",
                 "status": "scheduled",
                 "status_label": "في موعدها",
-                "competition": null,
-                "location": "ملعب الحسين",
+                "competition": "ودية",
+                "location": null,
                 "map_url": null,
                 "notes": null,
-                "is_upcoming": false
+                "is_upcoming": false,
+                "accepts_predictions": false,
+                "result": {
+                    "us": 2,
+                    "them": 1
+                }
             }
         ]
     }

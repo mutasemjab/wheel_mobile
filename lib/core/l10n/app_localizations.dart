@@ -1843,6 +1843,474 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أهداف بالمباراة'**
   String get statGoalsPerMatch;
+
+  /// No description provided for @myAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get myAccount;
+
+  /// No description provided for @signInOrRegister.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخول أو اعمل حساب'**
+  String get signInOrRegister;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب جديد'**
+  String get createAccount;
+
+  /// No description provided for @displayName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get displayName;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'8 أحرف على الأقل'**
+  String get passwordHint;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّد كلمة السر'**
+  String get confirmPassword;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتين السر مش متطابقات'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر الحالية'**
+  String get currentPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر الجديدة'**
+  String get newPassword;
+
+  /// No description provided for @registerAgreement.
+  ///
+  /// In ar, this message translates to:
+  /// **'بإنشاء حساب بتوافق على سياسة الخصوصية'**
+  String get registerAgreement;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get privacyPolicy;
+
+  /// No description provided for @accountBenefitsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو بتستفيد من الحساب؟'**
+  String get accountBenefitsTitle;
+
+  /// No description provided for @accountBenefitPredict.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقّع نتائج المباريات واجمع نقاط بترتيب المتوقعين'**
+  String get accountBenefitPredict;
+
+  /// No description provided for @accountBenefitGames.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل مبارياتك وشوف إحصائياتك: أهداف، صناعة، نسبة فوز'**
+  String get accountBenefitGames;
+
+  /// No description provided for @accountBenefitSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ المقالات عشان ترجعلها بعدين'**
+  String get accountBenefitSave;
+
+  /// No description provided for @accountBenefitFavorite.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع لاعبك المفضّل'**
+  String get accountBenefitFavorite;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملف'**
+  String get editProfile;
+
+  /// No description provided for @favoritePlayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللاعب المفضّل'**
+  String get favoritePlayer;
+
+  /// No description provided for @noFavorite.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون'**
+  String get noFavorite;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير كلمة السر'**
+  String get changePassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير كلمة السر'**
+  String get passwordChanged;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'رح ينحذف حسابك نهائياً مع كل بياناتك: التوقعات، مبارياتك، والمقالات المحفوظة. ما في تراجع. اكتب كلمة السر للتأكيد.'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف نهائياً'**
+  String get deleteForever;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف حسابك وكل بياناتك'**
+  String get accountDeleted;
+
+  /// No description provided for @signedOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل الخروج'**
+  String get signedOut;
+
+  /// No description provided for @you.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت'**
+  String get you;
+
+  /// No description provided for @predictionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقّع وكسب'**
+  String get predictionsTitle;
+
+  /// No description provided for @myPredictions.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقعاتي'**
+  String get myPredictions;
+
+  /// No description provided for @leaderboardTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الترتيب'**
+  String get leaderboardTab;
+
+  /// No description provided for @predictScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقّع النتيجة'**
+  String get predictScore;
+
+  /// No description provided for @yourPrediction.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقعك {score}'**
+  String yourPrediction(String score);
+
+  /// No description provided for @pointsEarned.
+  ///
+  /// In ar, this message translates to:
+  /// **'{points} نقطة'**
+  String pointsEarned(int points);
+
+  /// No description provided for @predictionSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ توقعك'**
+  String get predictionSaved;
+
+  /// No description provided for @predictionRules.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتيجة الدقيقة = 3 نقاط · الفائز أو التعادل صح = نقطة · التوقع بيسكّر لما تبلش المباراة'**
+  String get predictionRules;
+
+  /// No description provided for @totalPoints.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع نقاطك'**
+  String get totalPoints;
+
+  /// No description provided for @noPredictionsYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسا ما توقعت ولا مباراة'**
+  String get noPredictionsYet;
+
+  /// No description provided for @finalScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتيجة النهائية: {score}'**
+  String finalScore(String score);
+
+  /// No description provided for @predictUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقّع المباريات القادمة'**
+  String get predictUpcoming;
+
+  /// No description provided for @exactHits.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} نتيجة دقيقة'**
+  String exactHits(int count);
+
+  /// No description provided for @myGamesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبارياتي'**
+  String get myGamesTitle;
+
+  /// No description provided for @addGame.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مباراة'**
+  String get addGame;
+
+  /// No description provided for @editGame.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المباراة'**
+  String get editGame;
+
+  /// No description provided for @deleteGame.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المباراة'**
+  String get deleteGame;
+
+  /// No description provided for @noGamesYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل أول مباراة لعبتها وتابع أرقامك'**
+  String get noGamesYet;
+
+  /// No description provided for @friendlyGame.
+  ///
+  /// In ar, this message translates to:
+  /// **'مباراة ودية'**
+  String get friendlyGame;
+
+  /// No description provided for @opponentOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصم (اختياري)'**
+  String get opponentOptional;
+
+  /// No description provided for @myTeam.
+  ///
+  /// In ar, this message translates to:
+  /// **'فريقي'**
+  String get myTeam;
+
+  /// No description provided for @savedPostsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظة'**
+  String get savedPostsTitle;
+
+  /// No description provided for @savePost.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ'**
+  String get savePost;
+
+  /// No description provided for @unsavePost.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل من المحفوظة'**
+  String get unsavePost;
+
+  /// No description provided for @postSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحفظ المقال'**
+  String get postSaved;
+
+  /// No description provided for @postUnsaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'انشال من المحفوظة'**
+  String get postUnsaved;
+
+  /// No description provided for @noSavedPosts.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حفظت أي مقال لهلأ'**
+  String get noSavedPosts;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوات الملعب'**
+  String get toolsTitle;
+
+  /// No description provided for @teamPickerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقسيم الفرق'**
+  String get teamPickerTitle;
+
+  /// No description provided for @teamPickerSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسّم اللاعبين لفرق متوازنة بثواني'**
+  String get teamPickerSubtitle;
+
+  /// No description provided for @matchTimerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة المباراة'**
+  String get matchTimerTitle;
+
+  /// No description provided for @matchTimerSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤقت ولوحة نتيجة لأي مباراة'**
+  String get matchTimerSubtitle;
+
+  /// No description provided for @coinTossTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرعة'**
+  String get coinTossTitle;
+
+  /// No description provided for @coinTossSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مين بيبلش؟ ارمي العملة'**
+  String get coinTossSubtitle;
+
+  /// No description provided for @coinHeads.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجه'**
+  String get coinHeads;
+
+  /// No description provided for @coinTails.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتابة'**
+  String get coinTails;
+
+  /// No description provided for @tossAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارمي مرة ثانية'**
+  String get tossAgain;
+
+  /// No description provided for @teamN.
+  ///
+  /// In ar, this message translates to:
+  /// **'فريق {name}'**
+  String teamN(String name);
+
+  /// No description provided for @playerNameField.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم اللاعب'**
+  String get playerNameField;
+
+  /// No description provided for @levelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على اللاعب لتغيير مستواه (★ إلى ★★★)، وعلى × لحذفه'**
+  String get levelHint;
+
+  /// No description provided for @teamCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الفرق'**
+  String get teamCount;
+
+  /// No description provided for @splitTeams.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسّم الفرق'**
+  String get splitTeams;
+
+  /// No description provided for @reshuffle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسّم من جديد'**
+  String get reshuffle;
+
+  /// No description provided for @addMorePlayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف {count} لاعبين على الأقل'**
+  String addMorePlayers(int count);
+
+  /// No description provided for @teamLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'القوة'**
+  String get teamLevel;
+
+  /// No description provided for @goalPlus.
+  ///
+  /// In ar, this message translates to:
+  /// **'+ هدف'**
+  String get goalPlus;
+
+  /// No description provided for @reset.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة'**
+  String get reset;
+
+  /// No description provided for @resetTimerConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفير الساعة والنتيجة؟'**
+  String get resetTimerConfirm;
+
+  /// No description provided for @halfTimeReached.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلص الشوط'**
+  String get halfTimeReached;
+
+  /// No description provided for @halfLength.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة الشوط'**
+  String get halfLength;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes} د'**
+  String minutesShort(int minutes);
 }
 
 class _AppLocalizationsDelegate

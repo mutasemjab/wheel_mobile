@@ -1,18 +1,4 @@
-import '../../../../core/bloc/data_cubit.dart';
-import '../../../../core/result/result.dart';
-import '../../../players/domain/entities/player.dart';
-import '../../../players/domain/usecases/get_players.dart';
-
-/// Player list for the comparison screen (same data as `GET /players`).
-class CompareCubit extends DataCubit<List<Player>> {
-  CompareCubit(this._getPlayers, {super.refreshTrigger});
-
-  final GetPlayers _getPlayers;
-
-  @override
-  Future<Result<List<Player>>> fetch({required bool fromCache}) =>
-      _getPlayers(fromCache: fromCache);
-}
+import '../../players/domain/entities/player.dart';
 
 /// One comparison row: a label and both players' values.
 final class CompareRow {

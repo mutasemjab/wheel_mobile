@@ -1,0 +1,20 @@
+{
+    "data": [
+        {
+            "slug": "offside-explained",
+            "category": {
+                "key": "football",
+                "title": "عالم الكرة",
+                "title_en": "Football",
+                "icon": "⚽"
+            },
+            "title": "التسلل ببساطة",
+            "excerpt": "متى يكون اللاعب متسللاً، ومتى لا يُحتسب التسلل أصلاً.",
+            "cover_url": null,
+            "is_pinned": false,
+            "published_at": "2026-11-20T07:00:00.000000Z",
+            "read_minutes": 1,
+            "views": 0
+        }
+    ]
+}

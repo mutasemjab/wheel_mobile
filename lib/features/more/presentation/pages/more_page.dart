@@ -5,13 +5,16 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/routes.dart';
 import '../../../../core/l10n/l10n.dart';
+import '../../../../core/network/api_config.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_logo.dart';
+import '../../../account/domain/entities/fan.dart';
+import '../../../account/presentation/bloc/account_bloc.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../home/presentation/bloc/home_cubit.dart';
 
-/// "المزيد": standings, player comparison, team, rules, live, public site,
-/// admin entry, about.
+/// "المزيد": account, predictions, my games, pitch tools, saved articles,
+/// standings, comparison, team, rules, live, site, admin, about, privacy.
 class MorePage extends StatelessWidget {
   const MorePage({super.key});
 
@@ -19,6 +22,7 @@ class MorePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final loggedIn = context.watch<AuthBloc>().state is AuthAuthenticated;
+    final fan = context.select<AccountBloc, Fan?>((b) => b.state.fan);
     final siteUrl = context.select<HomeCubit, String?>(
       (c) => c.state.data?.team.publicSiteUrl,
     );
@@ -32,6 +36,42 @@ class MorePage extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           const Center(child: AppLogo(height: 72)),
+          const SizedBox(height: AppSpacing.lg),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.account_circle_rounded, size: 36),
+              title: Text(fan?.name ?? l10n.signInOrRegister),
+              subtitle: Text(
+                fan == null ? l10n.accountBenefitPredict : l10n.myAccount,
+              ),
+              trailing: const Icon(Icons.chevron_left_rounded),
+              onTap: () => context.push(AppRoutes.account),
+            ),
+          ),
+          gap,
+          tile(
+            Icons.emoji_events_rounded,
+            l10n.predictionsTitle,
+            () => context.push(AppRoutes.predictions),
+          ),
+          gap,
+          tile(
+            Icons.sports_soccer_rounded,
+            l10n.myGamesTitle,
+            () => context.push(AppRoutes.myGames),
+          ),
+          gap,
+          tile(
+            Icons.handyman_rounded,
+            l10n.toolsTitle,
+            () => context.push(AppRoutes.tools),
+          ),
+          gap,
+          tile(
+            Icons.bookmark_rounded,
+            l10n.savedPostsTitle,
+            () => context.push(AppRoutes.savedPosts),
+          ),
           const SizedBox(height: AppSpacing.lg),
           tile(
             Icons.leaderboard_rounded,
@@ -88,6 +128,15 @@ class MorePage extends StatelessWidget {
               applicationName: l10n.appTitle,
               applicationIcon: const AppLogo(height: 48),
               children: [Text(l10n.aboutText)],
+            ),
+          ),
+          gap,
+          tile(
+            Icons.privacy_tip_rounded,
+            l10n.privacyPolicy,
+            () => launchUrl(
+              context.read<ApiConfig>().privacyPolicyUri,
+              mode: LaunchMode.externalApplication,
             ),
           ),
         ],

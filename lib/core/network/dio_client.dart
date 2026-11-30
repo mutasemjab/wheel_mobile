@@ -5,6 +5,7 @@ import 'package:logger/logger.dart';
 import 'api_config.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/etag_interceptor.dart';
+import 'interceptors/fan_auth_interceptor.dart';
 import 'interceptors/locale_interceptor.dart';
 import 'interceptors/logging_interceptor.dart';
 import 'network_status.dart';
@@ -18,6 +19,7 @@ abstract final class DioClient {
   static Dio create({
     required ApiConfig config,
     required AuthInterceptor auth,
+    required FanAuthInterceptor fanAuth,
     required NetworkStatusCubit networkStatus,
     required Logger logger,
   }) {
@@ -36,6 +38,7 @@ abstract final class DioClient {
     dio.interceptors.addAll([
       LocaleInterceptor(),
       auth,
+      fanAuth,
       EtagInterceptor(),
       NetworkStatusInterceptor(networkStatus),
       if (kDebugMode) LoggingInterceptor(logger),

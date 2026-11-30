@@ -1,0 +1,56 @@
+{
+    "data": [
+        {
+            "fixture": {
+                "id": 1,
+                "opponent": "زيزيا",
+                "kickoff_at": "2026-12-06T17:00:00.000000Z",
+                "date": "2026-12-06",
+                "time": "20:00",
+                "status": "scheduled",
+                "status_label": "في موعدها",
+                "competition": "مباراة ودية",
+                "location": null,
+                "map_url": null,
+                "notes": null,
+                "is_upcoming": true,
+                "accepts_predictions": true,
+                "result": null
+            },
+            "us": 3,
+            "them": 0,
+            "points": null,
+            "status": "pending",
+            "updated_at": "2026-11-30T19:13:22.000000Z"
+        },
+        {
+            "fixture": {
+                "id": 3,
+                "opponent": "قديم",
+                "kickoff_at": "2026-11-29T19:13:22.000000Z",
+                "date": "2026-11-29",
+                "time": "22:13",
+                "status": "scheduled",
+                "status_label": "في موعدها",
+                "competition": "ودية",
+                "location": null,
+                "map_url": null,
+                "notes": null,
+                "is_upcoming": false,
+                "accepts_predictions": false,
+                "result": {
+                    "us": 2,
+                    "them": 1
+                }
+            },
+            "us": 2,
+            "them": 1,
+            "points": 3,
+            "status": "exact",
+            "updated_at": "2026-11-30T19:13:22.000000Z"
+        }
+    ],
+    "meta": {
+        "total_points": 3
+    }
+}

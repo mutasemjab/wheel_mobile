@@ -18,6 +18,31 @@ abstract final class ApiEndpoints {
   static const String postCategories = '/posts/categories';
   static String post(String slug) => '/posts/${Uri.encodeComponent(slug)}';
   static const String fixtures = '/fixtures';
+  static const String predictionsLeaderboard = '/predictions/leaderboard';
+
+  // Fan accounts
+  static const String accountPrefix = '/account';
+  static const String accountRegister = '/account/register';
+  static const String accountLogin = '/account/login';
+  static const String accountMe = '/account/me';
+  static const String accountProfile = '/account/profile';
+  static const String accountPassword = '/account/password';
+  static const String accountLogout = '/account/logout';
+  static const String account = '/account';
+  static const String accountPredictions = '/account/predictions';
+  static String accountPrediction(int fixtureId) =>
+      '$accountPredictions/$fixtureId';
+  static const String accountGames = '/account/games';
+  static String accountGame(int id) => '$accountGames/$id';
+  static const String accountSavedPosts = '/account/saved-posts';
+  static String accountSavedPost(String slug) =>
+      '$accountSavedPosts/${Uri.encodeComponent(slug)}';
+
+  /// Account endpoints where a 401/422 means "wrong credentials".
+  static const Set<String> accountCredentialEndpoints = {
+    accountRegister,
+    accountLogin,
+  };
 
   // Admin
   static const String adminPrefix = '/admin';

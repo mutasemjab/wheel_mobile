@@ -1,0 +1,38 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "played_on": "2026-11-30",
+            "opponent": "الجيران",
+            "team_score": 5,
+            "opponent_score": 3,
+            "result": "W",
+            "goals": 2,
+            "assists": 1,
+            "notes": "ملعب خماسي"
+        },
+        {
+            "id": 2,
+            "played_on": "2026-11-27",
+            "opponent": null,
+            "team_score": 1,
+            "opponent_score": 1,
+            "result": "D",
+            "goals": 0,
+            "assists": 0,
+            "notes": null
+        }
+    ],
+    "meta": {
+        "stats": {
+            "played": 2,
+            "wins": 1,
+            "draws": 1,
+            "losses": 0,
+            "goals": 2,
+            "assists": 1,
+            "goals_per_game": 1,
+            "win_pct": 50
+        }
+    }
+}

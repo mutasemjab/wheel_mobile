@@ -4,9 +4,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/l10n/app_localizations.dart';
+import '../core/network/api_config.dart';
 import '../core/network/network_status.dart';
 import '../core/polling/version_poller.dart';
 import '../core/theme/app_theme.dart';
+import '../features/account/presentation/bloc/account_bloc.dart';
 import '../features/auth/presentation/bloc/auth_bloc.dart';
 import '../features/awards/presentation/bloc/awards_cubit.dart';
 import '../features/fixtures/presentation/bloc/fixtures_cubit.dart';
@@ -14,6 +16,8 @@ import '../features/home/presentation/bloc/home_cubit.dart';
 import '../features/leaderboards/presentation/bloc/leaderboards_cubit.dart';
 import '../features/matches/presentation/bloc/matches_bloc.dart';
 import '../features/news/presentation/bloc/news_bloc.dart';
+import '../features/news/presentation/bloc/saved_posts_cubit.dart';
+import '../features/predictions/presentation/bloc/predictions_cubits.dart';
 import '../features/standings/presentation/bloc/standings_cubit.dart';
 import 'di.dart';
 import 'router.dart';
@@ -68,22 +72,40 @@ class _WheelAppState extends State<WheelApp> {
       BlocProvider(create: (_) => sl<AwardsCubit>()..load()),
       BlocProvider(create: (_) => sl<NewsBloc>()..add(const NewsStarted())),
       BlocProvider(create: (_) => sl<FixturesCubit>()..load()),
+      BlocProvider(
+        create: (_) => sl<AccountBloc>()..add(const AccountStarted()),
+      ),
+      BlocProvider(create: (_) => sl<MyPredictionsCubit>()..load()),
+      BlocProvider(create: (_) => sl<SavedPostsCubit>()..load()),
     ],
-    child: MaterialApp.router(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.dark,
-      locale: _arabic,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      routerConfig: _router,
+    child: RepositoryProvider<ApiConfig>.value(
+      value: sl<ApiConfig>(),
+      // Personal data follows the fan session (sign in, sign out, delete).
+      child: BlocListener<AccountBloc, AccountState>(
+        listenWhen: (p, n) => p.fan?.id != n.fan?.id || p.status != n.status,
+        listener: (context, _) {
+          context.read<MyPredictionsCubit>().refresh();
+          context.read<SavedPostsCubit>().refresh();
+        },
+        child: _materialApp(),
+      ),
     ),
+  );
+
+  Widget _materialApp() => MaterialApp.router(
+    onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light(),
+    darkTheme: AppTheme.dark(),
+    themeMode: ThemeMode.dark,
+    locale: _arabic,
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    routerConfig: _router,
   );
 }

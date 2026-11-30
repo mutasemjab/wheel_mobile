@@ -6,6 +6,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/countdown.dart';
 import '../../../../core/widgets/ticker_builder.dart';
+import '../../../predictions/presentation/widgets/prediction_widgets.dart';
 import '../../domain/entities/fixture.dart';
 
 /// Upcoming match: opponent, date/time, live countdown, venue with a maps link.
@@ -92,6 +93,18 @@ class FixtureCard extends StatelessWidget {
                 ),
               ),
             ],
+            if (fixture.hasResult)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(
+                  l10n.finalScore(
+                    '${fixture.resultUs} – ${fixture.resultThem}',
+                  ),
+                  style: text.titleSmall,
+                ),
+              ),
+            const SizedBox(height: AppSpacing.sm),
+            FixturePredictionRow(fixture: fixture),
           ],
         ),
       ),

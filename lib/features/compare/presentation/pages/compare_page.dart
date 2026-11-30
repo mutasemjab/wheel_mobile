@@ -6,7 +6,8 @@ import '../../../../core/theme/colors.dart';
 import '../../../../core/widgets/data_state_view.dart';
 import '../../../../core/widgets/player_avatar.dart';
 import '../../../players/domain/entities/player.dart';
-import '../bloc/compare_cubit.dart';
+import '../../../players/presentation/bloc/players_list_cubit.dart';
+import '../../domain/compare_rows.dart';
 
 /// "مقارنة لاعبين": pick two players and compare their numbers side by side.
 class ComparePage extends StatelessWidget {
@@ -15,7 +16,7 @@ class ComparePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(context.l10n.compareTitle)),
-    body: DataStateView<CompareCubit, List<Player>>(
+    body: DataStateView<PlayersListCubit, List<Player>>(
       isEmpty: (players) => players.length < 2,
       builder: (context, players) => _CompareBody(players: players),
     ),
